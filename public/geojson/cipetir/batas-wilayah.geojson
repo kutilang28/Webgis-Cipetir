@@ -1,0 +1,535 @@
+{
+  "type": "FeatureCollection",
+  "name": "batas_dan_wilayah_rw_desa_cipetir",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "tipe_fitur": "batas_desa",
+        "nama": "Batas Wilayah Desa Cipetir",
+        "NAMOBJ": "Batas Wilayah Desa Cipetir",
+        "dasar_hukum": "Perdes No. 01 Tahun 2019",
+        "luas": "917,00 Ha",
+        "luas_ha": 917,
+        "ketinggian": "757 mdpl",
+        "kode_wilayah": "3202190008",
+        "kecamatan": "Kadudampit",
+        "kabupaten": "Sukabumi",
+        "provinsi": "Jawa Barat",
+        "batas_utara": "Taman Nasional Gunung Gede Pangrango (TNGP)",
+        "batas_selatan": "Desa Sukaresmi (Kec. Cisaat)",
+        "batas_timur": "Desa Undrus Binangun (Kec. Sukabumi)",
+        "batas_barat": "Desa Sukamaju (Kec. Caringin)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.9065,
+              -6.833
+            ],
+            [
+              106.9185,
+              -6.8335
+            ],
+            [
+              106.9235,
+              -6.8385
+            ],
+            [
+              106.9225,
+              -6.847
+            ],
+            [
+              106.9238,
+              -6.853
+            ],
+            [
+              106.9195,
+              -6.8545
+            ],
+            [
+              106.9145,
+              -6.855
+            ],
+            [
+              106.908,
+              -6.855
+            ],
+            [
+              106.904,
+              -6.8545
+            ],
+            [
+              106.903,
+              -6.8495
+            ],
+            [
+              106.9032,
+              -6.845
+            ],
+            [
+              106.904,
+              -6.84
+            ],
+            [
+              106.9065,
+              -6.833
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipe_fitur": "wilayah_rw",
+        "kode_rw": "RW 01",
+        "RW": "01",
+        "nama": "RW 01 (Dusun I)",
+        "NAMOBJ": "Wilayah RW 01 Desa Cipetir",
+        "WADMRW": "RW 01",
+        "dusun": "Dusun I",
+        "DUSUN": "Dusun I",
+        "kampung": "Kp. Cipetir Girang (Rt. 01 - 04/01)",
+        "jumlah_rt": "4 RT",
+        "keterangan": "Kawasan lumbung pangan dan hamparan sawah irigasi teknis mandiri (bagian dari 331 Ha sawah desa).",
+        "fillColor": "#3B82F6"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.903,
+              -6.8495
+            ],
+            [
+              106.9095,
+              -6.849
+            ],
+            [
+              106.9105,
+              -6.8525
+            ],
+            [
+              106.908,
+              -6.855
+            ],
+            [
+              106.904,
+              -6.8545
+            ],
+            [
+              106.903,
+              -6.8495
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipe_fitur": "wilayah_rw",
+        "kode_rw": "RW 02",
+        "RW": "02",
+        "nama": "RW 02 (Dusun I)",
+        "NAMOBJ": "Wilayah RW 02 Desa Cipetir",
+        "WADMRW": "RW 02",
+        "dusun": "Dusun I",
+        "DUSUN": "Dusun I",
+        "kampung": "Kp. Pasir Huni (Rt. 05 - 06/02)",
+        "jumlah_rt": "3 RT",
+        "keterangan": "Kawasan permukiman produktif warga, kebun pekarangan, serta sarana pendidikan dasar dan keagamaan.",
+        "fillColor": "#6366F1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.9032,
+              -6.845
+            ],
+            [
+              106.9098,
+              -6.8452
+            ],
+            [
+              106.9095,
+              -6.849
+            ],
+            [
+              106.903,
+              -6.8495
+            ],
+            [
+              106.9032,
+              -6.845
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipe_fitur": "wilayah_rw",
+        "kode_rw": "RW 03",
+        "RW": "03",
+        "nama": "RW 03 (Dusun I)",
+        "NAMOBJ": "Wilayah RW 03 Desa Cipetir",
+        "WADMRW": "RW 03",
+        "dusun": "Dusun I",
+        "DUSUN": "Dusun I",
+        "kampung": "Kp. Renged Bobojong (Rt. 07/03)",
+        "jumlah_rt": "3 RT",
+        "keterangan": "Sentra kegiatan keagamaan, pondok pesantren, dan area pengembangan pendidikan tinggi swasta (PTS) Desa Cipetir.",
+        "fillColor": "#8B5CF6"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.904,
+              -6.84
+            ],
+            [
+              106.91,
+              -6.8405
+            ],
+            [
+              106.9102,
+              -6.844
+            ],
+            [
+              106.9098,
+              -6.8452
+            ],
+            [
+              106.9032,
+              -6.845
+            ],
+            [
+              106.904,
+              -6.84
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipe_fitur": "wilayah_rw",
+        "kode_rw": "RW 04",
+        "RW": "04",
+        "nama": "RW 04 (Dusun II)",
+        "NAMOBJ": "Wilayah RW 04 Desa Cipetir",
+        "WADMRW": "RW 04",
+        "dusun": "Dusun II",
+        "DUSUN": "Dusun II",
+        "kampung": "Kp. Renged Padangenyang (Rt. 13/04)",
+        "jumlah_rt": "4 RT",
+        "keterangan": "Pusat Pemerintahan Desa Cipetir: Kantor Kepala Desa, Sekretariat LPMD, BPD, Poskesdes/Pustu, PKK, Karang Taruna, dan unit usaha BUMDes.",
+        "fillColor": "#059669"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.91,
+              -6.8405
+            ],
+            [
+              106.9158,
+              -6.841
+            ],
+            [
+              106.9162,
+              -6.8475
+            ],
+            [
+              106.9105,
+              -6.8475
+            ],
+            [
+              106.9098,
+              -6.8452
+            ],
+            [
+              106.9102,
+              -6.844
+            ],
+            [
+              106.91,
+              -6.8405
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipe_fitur": "wilayah_rw",
+        "kode_rw": "RW 05",
+        "RW": "05",
+        "nama": "RW 05 (Dusun II)",
+        "NAMOBJ": "Wilayah RW 05 Desa Cipetir",
+        "WADMRW": "RW 05",
+        "dusun": "Dusun II",
+        "DUSUN": "Dusun II",
+        "kampung": "Kp. Babakan Cipetir (Rt. 14 - 17/05)",
+        "jumlah_rt": "4 RT",
+        "keterangan": "Sentra perdagangan warga, gerai UMKM makanan olahan, unit konveksi/jahit bordir, dan peternakan domba/sapi.",
+        "fillColor": "#10B981"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.9105,
+              -6.8475
+            ],
+            [
+              106.9162,
+              -6.8475
+            ],
+            [
+              106.9165,
+              -6.852
+            ],
+            [
+              106.9145,
+              -6.855
+            ],
+            [
+              106.908,
+              -6.855
+            ],
+            [
+              106.9105,
+              -6.8525
+            ],
+            [
+              106.9095,
+              -6.849
+            ],
+            [
+              106.9105,
+              -6.8475
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipe_fitur": "wilayah_rw",
+        "kode_rw": "RW 06",
+        "RW": "06",
+        "nama": "RW 06 (Dusun III)",
+        "NAMOBJ": "Wilayah RW 06 Desa Cipetir",
+        "WADMRW": "RW 06",
+        "dusun": "Dusun III",
+        "DUSUN": "Dusun III",
+        "kampung": "Kp. Cijatrian Pasir (Rt. 22/06)",
+        "jumlah_rt": "3 RT",
+        "keterangan": "Pusat seni budaya bela diri tradisional Sunda (Padepokan Lembaga Adat Pencak Silat) dan budidaya kolam ikan air tawar gurame (10 ton/tahun).",
+        "fillColor": "#F59E0B"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.9158,
+              -6.841
+            ],
+            [
+              106.9215,
+              -6.8415
+            ],
+            [
+              106.9225,
+              -6.847
+            ],
+            [
+              106.9162,
+              -6.8475
+            ],
+            [
+              106.9158,
+              -6.841
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipe_fitur": "wilayah_rw",
+        "kode_rw": "RW 07",
+        "RW": "07",
+        "nama": "RW 07 (Dusun III)",
+        "NAMOBJ": "Wilayah RW 07 Desa Cipetir",
+        "WADMRW": "RW 07",
+        "dusun": "Dusun III",
+        "DUSUN": "Dusun III",
+        "kampung": "Kp. Cijatrian Hilir (Rt. 23 - 26/07)",
+        "jumlah_rt": "4 RT",
+        "keterangan": "Kawasan konservasi 30 sumber mata air alami, perikanan darat, serta jaringan irigasi desa menuju perkebunan warga.",
+        "fillColor": "#06B6D4"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.9162,
+              -6.8475
+            ],
+            [
+              106.9225,
+              -6.847
+            ],
+            [
+              106.9238,
+              -6.853
+            ],
+            [
+              106.9195,
+              -6.8545
+            ],
+            [
+              106.9145,
+              -6.855
+            ],
+            [
+              106.9165,
+              -6.852
+            ],
+            [
+              106.9162,
+              -6.8475
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipe_fitur": "wilayah_rw",
+        "kode_rw": "RW 08",
+        "RW": "08",
+        "nama": "RW 08 (Dusun III)",
+        "NAMOBJ": "Wilayah RW 08 Desa Cipetir",
+        "WADMRW": "RW 08",
+        "dusun": "Dusun III",
+        "DUSUN": "Dusun III",
+        "kampung": "Kp. Cileungsi (Rt. 27 - 29/08)",
+        "jumlah_rt": "3 RT",
+        "keterangan": "Kawasan lereng timur pegunungan, sentra perkebunan hortikultura sayuran segar, kebun cabai, dan tanaman buah lokal.",
+        "fillColor": "#84CC16"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.918,
+              -6.8375
+            ],
+            [
+              106.9235,
+              -6.8385
+            ],
+            [
+              106.9225,
+              -6.847
+            ],
+            [
+              106.9215,
+              -6.8415
+            ],
+            [
+              106.918,
+              -6.8375
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipe_fitur": "wilayah_rw",
+        "kode_rw": "RW 09",
+        "RW": "09",
+        "nama": "RW 09 (Dusun IV)",
+        "NAMOBJ": "Wilayah RW 09 Desa Cipetir",
+        "WADMRW": "RW 09",
+        "dusun": "Dusun IV",
+        "DUSUN": "Dusun IV",
+        "kampung": "Kp. Pamubutan (Rt. 30/09)",
+        "jumlah_rt": "3 RT",
+        "keterangan": "Kawasan Agrowisata 10,00 Ha kaki Gunung Gede Pangrango (TNGP), jalur pendakian alam, dan Basecamp Komunitas Pecinta Alam Cipetir.",
+        "fillColor": "#14B8A6"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.9065,
+              -6.833
+            ],
+            [
+              106.9185,
+              -6.8335
+            ],
+            [
+              106.9235,
+              -6.8385
+            ],
+            [
+              106.918,
+              -6.8375
+            ],
+            [
+              106.9158,
+              -6.841
+            ],
+            [
+              106.91,
+              -6.8405
+            ],
+            [
+              106.904,
+              -6.84
+            ],
+            [
+              106.9065,
+              -6.833
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
