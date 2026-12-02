@@ -10,11 +10,36 @@
     },
     "routes": [
         {
-            "src": "/index.php",
-            "dest": "/api/index.php"
+            "src": "/build/(.*)",
+            "dest": "/build/$1"
         },
         {
-            "handle": "filesystem"
+            "src": "/vt360/(.*)",
+            "dest": "/vt360/$1"
+        },
+        {
+            "src": "/geojson/(.*)",
+            "dest": "/geojson/$1"
+        },
+        {
+            "src": "/vendor/(.*)",
+            "dest": "/vendor/$1"
+        },
+        {
+            "src": "/marzipano/(.*)",
+            "dest": "/marzipano/$1"
+        },
+        {
+            "src": "/storage/(.*)",
+            "dest": "/storage/$1"
+        },
+        {
+            "src": "/favicon\\.(ico|svg|png)",
+            "dest": "/favicon.$1"
+        },
+        {
+            "src": "/robots\\.txt",
+            "dest": "/robots.txt"
         },
         {
             "src": "/(.*)",
