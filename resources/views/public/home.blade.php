@@ -32,6 +32,11 @@
          currentTitle: @js($initialTitle),
          tours: {{ Js::from($tours) }},
          iframeLoaded: false,
+         init() {
+             this.$watch('started', (value) => {
+                 this.$dispatch('virtual-tour-started', { started: value });
+             });
+         },
          selectTour(tour) {
              if (!tour || this.selectedTour === tour.id) return;
              this.selectedTour = tour.id;

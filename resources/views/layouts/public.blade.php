@@ -37,14 +37,30 @@
 
     {{-- ============================================================
          MAIN NAVBAR — Minimalis Terpadu
-         Transparent floating gradient on '/', solid Deep Green on '/webgis'
+         Floating overlay on '/' (logo disembunyikan & pointer-events-none agar tidak menabrak sidebar Marzipano),
+         solid Deep Green dengan brand lengkap pada '/webgis'
          ============================================================ --}}
-    <header class="{{ request()->routeIs('home') ? 'fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-[#111827]/80 via-[#064E3B]/40 to-transparent' : 'sticky top-0 z-40 bg-[#064E3B] shadow-md border-b border-[#04392b]' }} text-white transition-colors duration-300"
+    <header class="{{ request()->routeIs('home') ? 'fixed top-0 inset-x-0 z-40 pointer-events-none' : 'sticky top-0 z-40 bg-[#064E3B] shadow-md border-b border-[#04392b]' }} text-white transition-all duration-300"
+            @if(request()->routeIs('home'))
+                :class="tourStarted ? 'bg-transparent' : 'bg-gradient-to-b from-[#111827]/80 via-[#064E3B]/40 to-transparent'"
+            @endif
             id="main-navbar"
-            x-data="{ mobileOpen: false }">
-        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            {{-- Kiri: Logo Kotak Emas DC + DESA CIPETIR / Kabupaten Sukabumi --}}
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group" id="nav-brand">
+            x-data="{ mobileOpen: false, tourStarted: false }"
+            @virtual-tour-started.window="tourStarted = $event.detail.started">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between {{ request()->routeIs('home') ? 'pointer-events-none' : '' }}">
+            {{-- Kiri: Logo Kotak Emas DC + DESA CIPETIR / Kabupaten Sukabumi (tampil di awal & /webgis, hilang saat klik Mulai Virtual Tour) --}}
+            <a href="{{ route('home') }}"
+               class="flex items-center gap-3 group pointer-events-auto"
+               id="nav-brand"
+               @if(request()->routeIs('home'))
+                   x-show="!tourStarted"
+                   x-transition:enter="transition ease-out duration-250"
+                   x-transition:enter-start="opacity-0 -translate-x-2"
+                   x-transition:enter-end="opacity-100 translate-x-0"
+                   x-transition:leave="transition ease-in duration-200"
+                   x-transition:leave-start="opacity-100 translate-x-0"
+                   x-transition:leave-end="opacity-0 -translate-x-2"
+               @endif>
                 <div class="w-10 h-10 rounded-xl bg-[#EAB308] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
                     <span class="font-extrabold text-[#111827] text-base tracking-wider">DC</span>
                 </div>
@@ -54,21 +70,21 @@
                 </div>
             </a>
 
-            {{-- Kanan: Hanya 2 Menu Navigasi Utama --}}
-            <div class="hidden sm:flex items-center gap-2">
+            {{-- Kanan: Hanya 2 Menu Navigasi Utama (tetap di pojok kanan atas dengan ml-auto) --}}
+            <div class="hidden sm:flex items-center gap-2 ml-auto pointer-events-auto">
                 <a href="{{ route('home') }}"
-                   class="px-4 py-2 rounded-full text-sm transition-all duration-200 inline-flex items-center gap-2 {{ request()->routeIs('home') ? 'text-[#EAB308] font-bold bg-white/10 backdrop-blur-sm border border-[#EAB308]/40 shadow-sm' : 'text-white/90 font-medium hover:text-[#EAB308] hover:bg-white/10' }}">
+                   class="px-4 py-2 rounded-full text-sm transition-all duration-200 inline-flex items-center gap-2 {{ request()->routeIs('home') ? 'text-[#EAB308] font-bold bg-[#111827]/70 backdrop-blur-md border border-[#EAB308]/50 shadow-md' : 'text-white/90 font-medium hover:text-[#EAB308] hover:bg-white/10' }}">
                     <span>Virtual Tour 360°</span>
                 </a>
 
                 <a href="{{ route('webgis') }}"
-                   class="px-4 py-2 rounded-full text-sm transition-all duration-200 inline-flex items-center gap-2 {{ request()->routeIs('webgis') ? 'text-[#EAB308] font-bold bg-white/10 backdrop-blur-sm border border-[#EAB308]/40 shadow-sm' : 'text-white/90 font-medium hover:text-[#EAB308] hover:bg-white/10' }}">
+                   class="px-4 py-2 rounded-full text-sm transition-all duration-200 inline-flex items-center gap-2 {{ request()->routeIs('webgis') ? 'text-[#EAB308] font-bold bg-white/10 backdrop-blur-sm border border-[#EAB308]/40 shadow-sm' : 'text-white/90 font-medium hover:text-[#EAB308] hover:bg-white/10 bg-[#111827]/50 backdrop-blur-md border border-white/15 sm:border-transparent sm:bg-transparent' }}">
                     <span>Peta WebGIS</span>
                 </a>
             </div>
 
-            {{-- Mobile Hamburger --}}
-            <button class="btn btn-ghost btn-circle btn-sm text-white sm:hidden"
+            {{-- Mobile Hamburger (tetap di pojok kanan atas dengan ml-auto) --}}
+            <button class="btn btn-ghost btn-circle btn-sm text-white sm:hidden ml-auto pointer-events-auto bg-[#111827]/50 backdrop-blur-sm"
                     @click="mobileOpen = !mobileOpen"
                     aria-label="Menu navigasi"
                     id="mobile-menu-toggle">
@@ -82,7 +98,7 @@
         </nav>
 
         {{-- Mobile Menu Dropdown --}}
-        <div class="sm:hidden bg-[#064E3B]/95 backdrop-blur-md border-t border-white/10 overflow-hidden"
+        <div class="sm:hidden pointer-events-auto bg-[#064E3B]/95 backdrop-blur-md border-t border-white/10 overflow-hidden"
              x-show="mobileOpen"
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 -translate-y-2"
