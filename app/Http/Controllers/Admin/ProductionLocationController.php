@@ -126,7 +126,7 @@ class ProductionLocationController extends Controller
 
         $this->logger->log('delete_production_location', 'production_location', $location->id, $oldData, null);
 
-        return redirect()->route('admin.locations.index')
+        return redirect()->back()
             ->with('success', 'Titik lokasi WebGIS berhasil dihapus.');
     }
 

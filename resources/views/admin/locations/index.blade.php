@@ -179,7 +179,10 @@
                                             Edit
                                         </a>
                                         <button type="button"
-                                                x-on:click="$dispatch('open-delete-modal', { url: '{{ route('admin.locations.destroy', $loc) }}', name: '{{ addslashes($loc->name) }}' })"
+                                                data-delete-url="{{ route('admin.locations.destroy', $loc) }}"
+                                                data-delete-type="lokasi"
+                                                data-delete-name="{{ $loc->name }}"
+                                                onclick="openConfirmDeleteModal(this)"
                                                 class="btn btn-ghost btn-xs text-error gap-1 hover:bg-error/10 whitespace-nowrap shrink-0">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -262,8 +265,11 @@
                                                         JSON ↗
                                                     </a>
                                                     <button type="button"
-                                                            x-on:click="$dispatch('open-delete-modal', { url: '{{ route('admin.locations.geojson.destroy', $gf['filename']) }}', name: 'layer GeoJSON {{ addslashes($gf['filename']) }}' })"
-                                                            class="btn btn-ghost btn-xs text-error hover:bg-error/10 gap-1">
+                                                            data-delete-url="{{ route('admin.locations.geojson.destroy', $gf['filename']) }}"
+                                                            data-delete-type="layer GeoJSON"
+                                                            data-delete-name="{{ $gf['filename'] }}"
+                                                            onclick="openConfirmDeleteModal(this)"
+                                                            class="btn btn-ghost btn-xs text-error hover:bg-error/10 gap-1 whitespace-nowrap shrink-0">
                                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                                         </svg>
@@ -326,4 +332,55 @@
             </div>
         </div>
     </div>
+
+    {{-- Modal Konfirmasi Hapus (Identik dengan Virtual Tour 360°) --}}
+    <dialog id="confirm-delete-modal" class="modal text-left">
+        <div class="modal-box whitespace-normal break-words">
+            <h3 class="font-bold text-lg text-error flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                Konfirmasi Hapus
+            </h3>
+            <p class="py-4 text-sm text-base-content/80 whitespace-normal break-words">
+                Apakah Anda yakin ingin menghapus <span id="confirm-delete-target-type">lokasi</span> <strong class="text-base-content">"<span id="confirm-delete-target-name"></span>"</strong>? Tindakan ini tidak dapat dibatalkan.
+            </p>
+            <div class="modal-action">
+                <form method="dialog">
+                    <button type="submit" class="btn btn-sm btn-ghost">Batal</button>
+                </form>
+                <form id="confirm-delete-form" action="" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-sm btn-error text-white">
+                        Ya, Hapus
+                    </button>
+                </form>
+            </div>
+        </div>
+        <form method="dialog" class="modal-backdrop">
+            <button type="submit">tutup</button>
+        </form>
+    </dialog>
 @endsection
+
+@push('scripts')
+<script>
+    function openConfirmDeleteModal(button) {
+        const modal = document.getElementById('confirm-delete-modal');
+        const form = document.getElementById('confirm-delete-form');
+        const typeEl = document.getElementById('confirm-delete-target-type');
+        const nameEl = document.getElementById('confirm-delete-target-name');
+
+        if (!modal || !form || !nameEl) return;
+
+        form.action = button.getAttribute('data-delete-url') || '';
+        if (typeEl) {
+            typeEl.textContent = button.getAttribute('data-delete-type') || 'lokasi';
+        }
+        nameEl.textContent = button.getAttribute('data-delete-name') || '';
+
+        modal.showModal();
+    }
+</script>
+@endpush
