@@ -1,0 +1,97 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dusun 1",
+        "stroke": "#097138",
+        "stroke-width": 1.2,
+        "stroke-opacity": 1,
+        "fill": "#097138",
+        "fill-opacity": 0.3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [106.925857, -6.8675294],
+            [106.9273066, -6.8688455],
+            [106.9316172, -6.8651055],
+            [106.9303583, -6.8638841],
+            [106.925857, -6.8675294]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dusun 2",
+        "stroke": "#0288D1",
+        "stroke-width": 1.2,
+        "stroke-opacity": 1,
+        "fill": "#0288D1",
+        "fill-opacity": 0.3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [106.9303583, -6.8638841],
+            [106.9316172, -6.8651055],
+            [106.9353842, -6.8601263],
+            [106.9325041, -6.8590279],
+            [106.9303583, -6.8638841]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Poligon 4",
+        "stroke": "#FBC02D",
+        "stroke-width": 1.2,
+        "stroke-opacity": 1,
+        "fill": "#FBC02D",
+        "fill-opacity": 0.3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [106.9191643, -6.874553],
+            [106.9161852, -6.8813239],
+            [106.9203325, -6.8819145],
+            [106.9231483, -6.874737],
+            [106.9191643, -6.874553]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dusun 4",
+        "stroke": "#9C27B0",
+        "stroke-width": 1.2,
+        "stroke-opacity": 1,
+        "fill": "#9C27B0",
+        "fill-opacity": 0.3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [106.9191643, -6.874553],
+            [106.9231483, -6.874737],
+            [106.9273066, -6.8688455],
+            [106.925857, -6.8675294],
+            [106.9191643, -6.874553]
+          ]
+        ]
+      }
+    }
+  ]
+}

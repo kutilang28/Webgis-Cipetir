@@ -31,3 +31,11 @@ Thumbs.db
 /public/marzipano/zip001/
 /public/marzipano/zip002/
 /marzipano-output/
+
+# Backup & unused legacy Virtual Tour 360° / Marzipano files
+/public/storage_backup_20260629_133856/
+/public/vt360/sitiwinangun-360/
+/public/vt360/tutu/
+/public/vt360/wowooeewoe/
+/public/marzipano/sitiwinangun/
+/public/marzipano/sitiwinangun.zip

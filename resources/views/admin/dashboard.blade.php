@@ -299,9 +299,9 @@
     </div>
 
     {{-- ── Activity / Info row ── --}}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 gap-4">
         {{-- Last login info --}}
-        <div class="card bg-base-100 border border-base-300 lg:col-span-2">
+        <div class="card bg-base-100 border border-base-300">
             <div class="card-body py-5 px-6">
                 <h3 class="card-title text-sm font-semibold text-base-content/80 mb-3">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-primary" fill="none"
@@ -331,34 +331,6 @@
                                 ? Auth::user()->last_login_at->format('d M Y, H:i')
                                 : 'Pertama kali login' }}
                         </span>
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        {{-- Quick tips / notes --}}
-        <div class="card bg-accent/10 border border-accent/20">
-            <div class="card-body py-5 px-6">
-                <h3 class="card-title text-sm font-semibold text-accent mb-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
-                         viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    Catatan Pengelolaan
-                </h3>
-                <ul class="space-y-2 text-xs text-base-content/70 leading-relaxed">
-                    <li class="flex gap-2">
-                        <span class="text-accent mt-0.5">✦</span>
-                        Pastikan minimal satu Virtual Tour 360° berstatus Aktif untuk halaman utama (/).
-                    </li>
-                    <li class="flex gap-2">
-                        <span class="text-accent mt-0.5">✦</span>
-                        Verifikasi koordinat Latitude/Longitude Desa Cipetir (-6.8458, 106.9125) sebelum menyimpan titik WebGIS.
-                    </li>
-                    <li class="flex gap-2">
-                        <span class="text-accent mt-0.5">✦</span>
-                        Gunakan paket export ZIP standar Marzipano Tool untuk tur 360° baru.
                     </li>
                 </ul>
             </div>

@@ -138,34 +138,6 @@
 
             {{-- Map Display Container --}}
             <div id="webgis-map" class="w-full h-[72vh] min-h-[540px] bg-slate-100 relative z-0"></div>
-
-            {{-- Map Legend Bar --}}
-            <div class="bg-slate-50 border-t border-slate-200 p-3 sm:px-6 flex items-center justify-between flex-wrap gap-3 text-xs text-slate-600">
-                <span class="font-semibold text-slate-800">Legenda Layer Peta:</span>
-                <div class="flex items-center gap-4 flex-wrap">
-                    <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                        <span class="inline-block w-4 h-0 border-t-2 border-dashed border-[#DC2626]"></span> Batas Desa (917 Ha)
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                        <span class="inline-block w-3.5 h-3.5 rounded bg-gradient-to-tr from-emerald-500 via-teal-400 to-blue-500 border border-white shadow-xs"></span> Poligon RW 01 - RW 09
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="w-3 h-3 rounded-full bg-[#064E3B]"></span> Pemerintahan
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="w-3 h-3 rounded-full bg-[#0D9488]"></span> Agrowisata & SDA
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="w-3 h-3 rounded-full bg-[#E11D48]"></span> Kesehatan
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="w-3 h-3 rounded-full bg-[#2563EB]"></span> Pendidikan
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="w-3 h-3 rounded-full bg-[#D97706]"></span> UMKM & Ekonomi
-                    </span>
-                </div>
-            </div>
         </div>
 
         {{-- Section 2: 4 Kartu Statistik Spasial --}}
