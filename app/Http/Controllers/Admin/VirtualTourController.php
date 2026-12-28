@@ -97,9 +97,12 @@ class VirtualTourController extends Controller
 
         // Handle ZIP extraction
         if ($request->hasFile('zip_file')) {
-            $extractedUrl = $this->extractMarzipanoZip($request->file('zip_file'), $slug);
-            if ($extractedUrl) {
-                $tourUrl = $extractedUrl;
+            try {
+                $tourUrl = $this->extractMarzipanoZip($request->file('zip_file'), $slug);
+            } catch (\RuntimeException $e) {
+                return back()->withInput()->withErrors([
+                    'zip_file' => $e->getMessage(),
+                ]);
             }
         }
 
@@ -186,9 +189,12 @@ class VirtualTourController extends Controller
 
         // Handle ZIP extraction if newly uploaded
         if ($request->hasFile('zip_file')) {
-            $extractedUrl = $this->extractMarzipanoZip($request->file('zip_file'), $slug);
-            if ($extractedUrl) {
-                $tourUrl = $extractedUrl;
+            try {
+                $tourUrl = $this->extractMarzipanoZip($request->file('zip_file'), $slug);
+            } catch (\RuntimeException $e) {
+                return back()->withInput()->withErrors([
+                    'zip_file' => $e->getMessage(),
+                ]);
             }
         }
 
@@ -279,7 +285,7 @@ class VirtualTourController extends Controller
     /**
      * Extract a Marzipano ZIP file to public/vt360/{slug}/ and return relative path to index.html.
      */
-    protected function extractMarzipanoZip($file, string $slug): ?string
+    protected function extractMarzipanoZip($file, string $slug): string
     {
         $extractDir = public_path('vt360/' . $slug);
 
@@ -287,35 +293,72 @@ class VirtualTourController extends Controller
             File::makeDirectory($extractDir, 0755, true, true);
         }
 
-        $zipPath = $file->getRealPath();
-        $extracted = false;
-
-        // Try ZipArchive first
-        if (class_exists(\ZipArchive::class)) {
-            $zip = new \ZipArchive();
-            if ($zip->open($zipPath) === true) {
-                $zip->extractTo($extractDir);
-                $zip->close();
-                $extracted = true;
-            }
+        if (!is_writable($extractDir)) {
+            throw new \RuntimeException("Folder tujuan {$extractDir} tidak dapat ditulis (periksa izin direktori server).");
         }
 
-        // Fallback: system tar if available
+        $zipPath = $file->getRealPath();
+        $extracted = false;
+        $errors = [];
+
+        // 1. Try PHP ZipArchive first
+        if (class_exists(\ZipArchive::class)) {
+            $zip = new \ZipArchive();
+            $openResult = $zip->open($zipPath);
+            if ($openResult === true) {
+                $extracted = $zip->extractTo($extractDir);
+                $zip->close();
+                if (!$extracted) {
+                    $errors[] = 'ZipArchive::extractTo() gagal mengekstrak arsip.';
+                }
+            } else {
+                $errors[] = "ZipArchive::open() gagal (kode: {$openResult}).";
+            }
+        } else {
+            $errors[] = 'Ekstensi PHP ext-zip (ZipArchive) tidak tersedia di server.';
+        }
+
+        // 2. Fallback: system unzip (GNU tar on Linux cannot extract .zip files)
         if (!$extracted) {
             $escapedZip = escapeshellarg($zipPath);
             $escapedDir = escapeshellarg($extractDir);
-            exec("tar -xf {$escapedZip} -C {$escapedDir} 2>&1", $output, $code);
+            $output = [];
+            $code = 1;
+            exec("unzip -o {$escapedZip} -d {$escapedDir} 2>&1", $output, $code);
             if ($code === 0) {
                 $extracted = true;
+            } else {
+                $errors[] = 'Perintah unzip gagal (kode: ' . $code . ').';
             }
         }
 
-        // Search for index.html
+        // 3. Fallback: system tar (Windows bsdtar / compatible tar)
+        if (!$extracted) {
+            $escapedZip = escapeshellarg($zipPath);
+            $escapedDir = escapeshellarg($extractDir);
+            $output = [];
+            $code = 1;
+            exec("tar -xf {$escapedZip} -C {$escapedDir} 2>&1", $output, $code);
+            if ($code === 0) {
+                $extracted = true;
+            } else {
+                $errors[] = 'Perintah tar gagal (kode: ' . $code . ').';
+            }
+        }
+
+        if (!$extracted) {
+            throw new \RuntimeException(
+                'Gagal mengekstrak file ZIP Virtual Tour. ' . implode(' ', $errors)
+                . ' Pastikan ekstensi PHP ext-zip atau perintah unzip tersedia di server.'
+            );
+        }
+
+        // Search for index.html at root of extractDir
         if (File::exists($extractDir . '/index.html')) {
             return '/vt360/' . $slug . '/index.html';
         }
 
-        // Check if there is an inner subfolder containing index.html (common in zip exports)
+        // Check if there is an inner subfolder containing index.html (common in Marzipano zip exports)
         $allFiles = File::allFiles($extractDir);
         foreach ($allFiles as $f) {
             if (strtolower($f->getFilename()) === 'index.html') {
@@ -324,6 +367,8 @@ class VirtualTourController extends Controller
             }
         }
 
-        return '/vt360/' . $slug . '/index.html';
+        throw new \RuntimeException(
+            "File ZIP berhasil diekstrak ke /vt360/{$slug}/ tetapi file index.html tidak ditemukan di dalamnya."
+        );
     }
 }
