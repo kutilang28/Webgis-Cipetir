@@ -42,10 +42,11 @@
          ============================================================ --}}
     <header class="{{ request()->routeIs('home') ? 'fixed top-0 inset-x-0 z-40 pointer-events-none' : 'sticky top-0 z-40 bg-[#064E3B] shadow-md border-b border-[#04392b]' }} text-white transition-all duration-300"
             @if(request()->routeIs('home'))
-                :class="tourStarted ? 'bg-transparent' : 'bg-gradient-to-b from-[#111827]/80 via-[#064E3B]/40 to-transparent'"
+                :class="tourStarted ? 'bg-transparent' : (scrolled ? 'bg-[#064E3B]/95 backdrop-blur-md shadow-md border-b border-[#04392b]' : 'bg-gradient-to-b from-[#111827]/80 via-[#064E3B]/40 to-transparent')"
+                x-on:scroll.window="scrolled = window.scrollY > 60"
             @endif
             id="main-navbar"
-            x-data="{ mobileOpen: false, tourStarted: false }"
+            x-data="{ mobileOpen: false, tourStarted: false, scrolled: false }"
             @virtual-tour-started.window="tourStarted = $event.detail.started">
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between {{ request()->routeIs('home') ? 'pointer-events-none' : '' }}">
             {{-- Kiri: Logo Kotak Emas DC + DESA CIPETIR / Kabupaten Sukabumi (tampil di awal & /webgis, hilang saat klik Mulai Virtual Tour) --}}
